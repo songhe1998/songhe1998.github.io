@@ -218,8 +218,7 @@ export default function Home() {
           <h2>About Me</h2>
           <p>
             I am a Computer Science Ph.D. candidate at <a href="https://www.psu.edu/" target="_blank" rel="noreferrer">Penn State University</a>.
-            My research interests lie in <strong>computer vision</strong> and <strong>MLLM</strong>. My recent work focuses on
-            <strong> 3D vision</strong> and <strong>video generation</strong>.
+            My research interests lie in <strong>3D vision</strong>, <strong>video generation</strong>, and <strong>world models</strong>.
           </p>
           <p>
             Previously, I worked on semantic retrieval and image captioning.

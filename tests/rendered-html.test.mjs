@@ -15,10 +15,9 @@ test("exports the complete academic homepage", async () => {
   assert.match(html, /Songhe Wang<sup>\*<\/sup><\/strong>, <\/span><span>Xi Li<sup>\*<\/sup>/);
   assert.match(html, /June 2026/);
   assert.match(html, /Research Scientist/);
-  assert.match(html, /computer vision/);
-  assert.match(html, /MLLM/);
   assert.match(html, /3D vision/);
   assert.match(html, /video generation/);
+  assert.match(html, /world models/);
   assert.match(html, /semantic retrieval and image captioning/);
   assert.match(html, /profile\.jpg/);
   assert.match(html, /scholar\.google\.com/);
