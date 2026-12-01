@@ -236,16 +236,10 @@ li {
 }
 
 .authors,
-.publication-venue,
-.paper-status {
+.publication-venue {
   margin: 0 0 4px;
   line-height: 1.35;
   font-size: 15px;
-}
-
-.paper-status {
-  color: #8a8d90;
-  font-style: italic;
 }
 
 .paper-links {

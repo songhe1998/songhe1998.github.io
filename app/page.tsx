@@ -47,6 +47,16 @@ const publications = [
     ],
   },
   {
+    venue: "AAAI",
+    year: "2027",
+    title: "Cotangent Caching: Fast and Certified Many-Cotangent Differentiation for Recurrent Language Models",
+    authors: ["Songhe Wang", "David J. Miller"],
+    image: "/pub-cotangent-caching.png",
+    imagePosition: "center",
+    imageFit: "contain" as const,
+    links: [],
+  },
+  {
     venue: "ICLR submission",
     year: "2027",
     title: "TripleFlow: Training-Free Video Object Removal by Bridging Residual Editing and Native Generation",
@@ -256,14 +266,12 @@ export default function Home() {
                     <p className="authors"><AuthorList authors={paper.authors} /></p>
                   ) : null}
                   <p className="publication-venue"><em>{paper.venue}, {paper.year}.</em></p>
-                  {paper.links.length > 0 ? (
+                  {paper.links.length > 0 && (
                     <div className="paper-links">
                       {paper.links.map((link) => (
                         <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
                       ))}
                     </div>
-                  ) : (
-                    <p className="paper-status">Details available in CV</p>
                   )}
                 </div>
               </article>
