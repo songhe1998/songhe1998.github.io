@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { DreamTimeline } from "./dream-timeline";
 
 export const metadata: Metadata = {
   title: "Songhe Wang | Penn State University",
@@ -267,8 +266,6 @@ export default function Home() {
             ))}
           </div>
         </section>
-
-        <DreamTimeline />
 
         <footer>
           <p>Last updated December 2026 · © Songhe Wang</p>
