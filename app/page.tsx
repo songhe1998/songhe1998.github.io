@@ -24,16 +24,6 @@ const publications = [
     ],
   },
   {
-    venue: "AAAI",
-    year: "2027",
-    title: "Cotangent Caching: Fast and Certified Many-Cotangent Differentiation for Recurrent Language Models",
-    authors: ["Songhe Wang", "David J. Miller"],
-    image: "/pub-cotangent-caching.png",
-    imagePosition: "center",
-    imageFit: "contain" as const,
-    links: [],
-  },
-  {
     venue: "ICLR submission",
     year: "2027",
     title: "TripleFlow: Training-Free Video Object Removal by Bridging Residual Editing and Native Generation",
@@ -45,6 +35,16 @@ const publications = [
       { label: "Paper", href: "https://arxiv.org/pdf/2609.39157" },
       { label: "arXiv", href: "https://arxiv.org/abs/2609.39157" },
     ],
+  },
+  {
+    venue: "AAAI",
+    year: "2027",
+    title: "Cotangent Caching: Fast and Certified Many-Cotangent Differentiation for Recurrent Language Models",
+    authors: ["Songhe Wang", "David J. Miller"],
+    image: "/pub-cotangent-caching.png",
+    imagePosition: "center",
+    imageFit: "contain" as const,
+    links: [],
   },
   {
     venue: "NeurIPS",
