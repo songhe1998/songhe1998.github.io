@@ -290,6 +290,139 @@ li {
   text-align: right;
 }
 
+.dream-timeline {
+  --dream-ink: #0c1c30;
+  --dream-paper: #f4f7fc;
+  --dream-muted: #b1c7dc;
+  --dream-point: #84b5df;
+  --dream-current: #ffda91;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 30px clamp(23px, 4vw, 34px) 35px;
+  border: 1px solid #3c5875;
+  border-radius: 18px;
+  scroll-margin-top: 24px;
+  color: var(--dream-paper);
+  background: radial-gradient(ellipse at 94% 0%, #2a4e70, transparent 66%),
+    linear-gradient(124deg, var(--dream-ink), #142c47);
+  box-shadow: 0 12px 30px #0b20341c;
+}
+
+.dream-timeline::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: 200px;
+  height: 119px;
+  background:
+    radial-gradient(circle at 21% 53%, #b5d1ee8f 1px, transparent 1.8px),
+    radial-gradient(circle at 44% 31%, #d2e5facc 1.4px, transparent 2.2px),
+    radial-gradient(circle at 58% 66%, #b5d1ee80 0.8px, transparent 1.6px),
+    radial-gradient(circle at 73% 44%, #ffda91d9 1.7px, transparent 2.5px),
+    radial-gradient(circle at 89% 18%, #b5d1eea6 0.9px, transparent 1.8px),
+    radial-gradient(circle at 89% 76%, #b5d1ee73 1px, transparent 1.8px);
+  pointer-events: none;
+  content: "";
+}
+
+.dream-timeline h2 {
+  margin: 0 0 10px;
+  color: var(--dream-paper);
+  font-size: clamp(2rem, 4.2vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.dream-origin {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  margin: 0;
+  color: var(--dream-muted);
+  font-size: 17px;
+  font-style: italic;
+}
+
+.dream-origin time,
+.dream-period {
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dream-origin time {
+  padding-right: 11px;
+  border-right: 1px solid #b1c7dc5e;
+  color: var(--dream-current);
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.dream-milestones {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.93fr 1fr;
+  gap: clamp(13px, 2.4vw, 24px);
+  margin: 29px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dream-milestones::before {
+  position: absolute;
+  inset: 32px 0 auto 4px;
+  height: 1px;
+  background: linear-gradient(90deg, #8bb7d9ad, #76a8d0a6 66%, #e8bb717d 81%, transparent);
+  content: "";
+}
+
+.dream-milestones li {
+  position: relative;
+  display: grid;
+  grid-template-rows: 21px 23px auto;
+  margin: 0;
+}
+
+.dream-milestones li::before {
+  z-index: 1;
+  grid-row: 2;
+  align-self: center;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--dream-point);
+  border-radius: 50%;
+  background: var(--dream-ink);
+  content: "";
+}
+
+.dream-period {
+  grid-row: 1;
+  color: var(--dream-muted);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.dream-text {
+  grid-row: 3;
+  padding-top: 4px;
+  color: var(--dream-paper);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+
+.dream-milestones [aria-current]::before {
+  border-color: var(--dream-current);
+  background: var(--dream-current);
+  box-shadow: 0 0 0 4px #ffda9126, 0 0 13px #ffda9170;
+}
+
+.dream-milestones [aria-current] :is(.dream-period, .dream-text) {
+  color: var(--dream-current);
+}
+
 footer {
   margin-top: 44px;
   padding-top: 16px;
@@ -451,6 +584,56 @@ footer p {
     flex: auto;
     text-align: left;
   }
+
+  .dream-timeline {
+    padding-bottom: 29px;
+  }
+
+  .dream-timeline::before {
+    width: 124px;
+    opacity: 0.74;
+  }
+
+  .dream-milestones {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    margin-top: 24px;
+  }
+
+  .dream-milestones::before {
+    display: none;
+  }
+
+  .dream-milestones li {
+    display: block;
+    padding-left: 24px;
+  }
+
+  .dream-milestones li::before {
+    position: absolute;
+    top: 5px;
+    left: 0;
+  }
+
+  .dream-milestones li:not(:last-child)::after {
+    position: absolute;
+    top: 9px;
+    bottom: -24px;
+    left: 4px;
+    width: 1px;
+    background: #8bb7d980;
+    content: "";
+  }
+
+  .dream-period,
+  .dream-text {
+    display: block;
+  }
+
+  .dream-text {
+    padding-top: 3px;
+  }
 }
 
 @media print {
@@ -461,5 +644,15 @@ footer p {
 
   .profile-sidebar {
     position: static;
+  }
+
+  .dream-timeline {
+    --dream-ink: #fff;
+    --dream-paper: #0c1c30;
+    --dream-muted: #365473;
+    --dream-current: #725411;
+    break-inside: avoid;
+    background: none;
+    box-shadow: none;
   }
 }
