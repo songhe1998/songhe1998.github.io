@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DreamTimeline } from "./dream-timeline";
 
 export const metadata: Metadata = {
   title: "Songhe Wang | Penn State University",
@@ -164,13 +165,6 @@ const experience = [
   },
 ];
 
-const dreams = [
-  { period: "1998–2011", dream: "Becoming a professional soccer player" },
-  { period: "2011–2017", dream: "Getting into the Ivy League" },
-  { period: "2017–2021", dream: "Becoming a researcher" },
-  { period: "2021–Present", dream: "Becoming a great researcher", current: true },
-];
-
 function AuthorList({ authors }: { authors: string[] }) {
   return (
     <>
@@ -274,18 +268,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="dream-timeline" className="dream-timeline" aria-labelledby="dream-title">
-          <h2 id="dream-title">Dream Timeline</h2>
-          <p className="dream-origin"><time dateTime="1998">1998</time> Born. The dreaming begins.</p>
-          <ol className="dream-milestones" role="list">
-            {dreams.map(({ period, dream, current }) => (
-              <li key={period} aria-current={current ? "step" : undefined}>
-                <span className="dream-period">{period}</span>
-                <span className="dream-text">{dream}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <DreamTimeline />
 
         <footer>
           <p>Last updated December 2026 · © Songhe Wang</p>

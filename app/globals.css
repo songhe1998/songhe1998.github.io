@@ -291,43 +291,29 @@ li {
 }
 
 .dream-timeline {
-  --dream-ink: #0c1c30;
-  --dream-paper: #f4f7fc;
-  --dream-muted: #b1c7dc;
-  --dream-point: #84b5df;
-  --dream-current: #ffda91;
+  --dream-ink: #081524;
+  --dream-paper: #f2f8ff;
+  --dream-muted: #b6cdde;
+  --dream-accent: #f9cd84;
+  --dream-font: "Ubuntu Mono", monospace;
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 30px clamp(23px, 4vw, 34px) 35px;
-  border: 1px solid #3c5875;
-  border-radius: 18px;
+  padding: 28px clamp(20px, 4vw, 34px) 30px;
+  border: 1px solid #38566e;
+  border-radius: 16px;
   scroll-margin-top: 24px;
   color: var(--dream-paper);
-  background: radial-gradient(ellipse at 94% 0%, #2a4e70, transparent 66%),
-    linear-gradient(124deg, var(--dream-ink), #142c47);
+  background:
+    radial-gradient(ellipse at 100% 0%, #1b3851, transparent 68%),
+    linear-gradient(130deg, var(--dream-ink), #102439);
   box-shadow: 0 12px 30px #0b20341c;
 }
 
-.dream-timeline::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto auto;
-  width: 200px;
-  height: 119px;
-  background:
-    radial-gradient(circle at 21% 53%, #b5d1ee8f 1px, transparent 1.8px),
-    radial-gradient(circle at 44% 31%, #d2e5facc 1.4px, transparent 2.2px),
-    radial-gradient(circle at 58% 66%, #b5d1ee80 0.8px, transparent 1.6px),
-    radial-gradient(circle at 73% 44%, #ffda91d9 1.7px, transparent 2.5px),
-    radial-gradient(circle at 89% 18%, #b5d1eea6 0.9px, transparent 1.8px),
-    radial-gradient(circle at 89% 76%, #b5d1ee73 1px, transparent 1.8px);
-  pointer-events: none;
-  content: "";
-}
+.dream-timeline[data-scene="pitch"] { --dream-accent: #7cf2bd; }
+.dream-timeline[data-scene="campus"] { --dream-accent: #a8c9ff; }
+.dream-timeline[data-scene="orbit"] { --dream-accent: #c6adff; }
 
 .dream-timeline h2 {
-  margin: 0 0 10px;
+  margin: 0 0 9px;
   color: var(--dream-paper);
   font-size: clamp(2rem, 4.2vw, 2.6rem);
   line-height: 1;
@@ -340,87 +326,239 @@ li {
   gap: 11px;
   margin: 0;
   color: var(--dream-muted);
-  font-size: 17px;
   font-style: italic;
 }
 
 .dream-origin time,
 .dream-period {
-  font-family: "Ubuntu Mono", monospace;
+  font-family: var(--dream-font);
   font-size: 14px;
   font-weight: 700;
 }
 
 .dream-origin time {
   padding-right: 11px;
-  border-right: 1px solid #b1c7dc5e;
-  color: var(--dream-current);
+  border-right: 1px solid #b7d6ec60;
+  color: #a9d5f4;
   font-style: normal;
   line-height: 1.2;
 }
 
 .dream-milestones {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr 0.93fr 1fr;
-  gap: clamp(13px, 2.4vw, 24px);
-  margin: 29px 0 0;
+  min-width: 0;
+  margin: 24px 0 16px;
   padding: 0;
-  list-style: none;
+  border: 0;
 }
 
-.dream-milestones::before {
-  position: absolute;
-  inset: 32px 0 auto 4px;
-  height: 1px;
-  background: linear-gradient(90deg, #8bb7d9ad, #76a8d0a6 66%, #e8bb717d 81%, transparent);
-  content: "";
-}
-
-.dream-milestones li {
+.dream-choices {
   position: relative;
   display: grid;
-  grid-template-rows: 21px 23px auto;
-  margin: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.dream-milestones li::before {
-  z-index: 1;
-  grid-row: 2;
-  align-self: center;
-  width: 9px;
-  height: 9px;
-  border: 2px solid var(--dream-point);
+.dream-choice {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  height: 100%;
+  padding: 10px 9px 10px 20px;
+  border: 1px solid #86a9c142;
+  border-radius: 7px;
+  color: var(--dream-muted);
+  background: #0b19277d;
+  cursor: pointer;
+  transition: border-color 150ms, background-color 150ms, color 150ms;
+}
+
+.dream-choice::before {
+  position: absolute;
+  top: 16px;
+  left: 8px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid currentColor;
   border-radius: 50%;
-  background: var(--dream-ink);
   content: "";
+}
+
+.dream-choice:hover {
+  border-color: #b7d6ec99;
+  background: #2a465b;
+}
+
+.dream-milestones input:checked + .dream-choice {
+  border-color: var(--dream-accent);
+  color: var(--dream-accent);
+  background: color-mix(in srgb, var(--dream-ink), var(--dream-accent) 11%);
+}
+
+.dream-milestones input:checked + .dream-choice::before {
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.dream-milestones input:focus-visible + .dream-choice {
+  outline: 2px solid #f2f8ff;
+  outline-offset: 3px;
 }
 
 .dream-period {
-  grid-row: 1;
-  color: var(--dream-muted);
-  line-height: 1.35;
+  line-height: 1.3;
   white-space: nowrap;
 }
 
-.dream-text {
-  grid-row: 3;
-  padding-top: 4px;
+.dream-label {
   color: var(--dream-paper);
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.12;
-  text-wrap: pretty;
+  font-size: 16px;
+  line-height: 1.15;
 }
 
-.dream-milestones [aria-current]::before {
-  border-color: var(--dream-current);
-  background: var(--dream-current);
-  box-shadow: 0 0 0 4px #ffda9126, 0 0 13px #ffda9170;
+.dream-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(105px, 31%);
+  align-items: center;
+  min-height: 150px;
+  overflow: hidden;
+  padding: 12px 15px 12px 23px;
+  border: 1px solid color-mix(in srgb, var(--dream-accent) 32%, transparent);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle, #9fcce71c 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(110deg, #07121e, color-mix(in srgb, #102439, var(--dream-accent) 9%));
+  animation: dream-reveal 250ms ease-out;
 }
 
-.dream-milestones [aria-current] :is(.dream-period, .dream-text) {
-  color: var(--dream-current);
+.dream-panel h3 {
+  max-width: 19ch;
+  color: var(--dream-paper);
+  font-size: clamp(1.5rem, 3.8vw, 2.13rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.dream-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 122px;
+  color: var(--dream-accent);
+}
+
+.dream-art::before {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 1px dashed color-mix(in srgb, currentColor 38%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.dream-glyph,
+.dream-glyph::before,
+.dream-glyph::after {
+  display: block;
+  position: relative;
+}
+
+.dream-glyph {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 48%, transparent));
+}
+
+.dream-glyph::before,
+.dream-glyph::after {
+  position: absolute;
+  content: "";
+}
+
+[data-scene="pitch"] .dream-glyph {
+  width: 91px;
+  height: 53px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+
+[data-scene="pitch"] .dream-glyph::before {
+  inset: 50% auto auto 50%;
+  width: 17px;
+  height: 17px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+[data-scene="pitch"] .dream-glyph::after {
+  inset: 16px -1px;
+  background: linear-gradient(currentColor, currentColor) left / 10px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) right / 10px 1px no-repeat;
+  border-inline: 1px solid currentColor;
+}
+
+[data-scene="campus"] .dream-glyph {
+  width: 66px;
+  height: 33px;
+  margin-top: 16px;
+  border-block: 1px solid currentColor;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 17px) center / 53px 25px no-repeat;
+}
+
+[data-scene="campus"] .dream-glyph::before {
+  top: -33px;
+  left: 10px;
+  width: 46px;
+  height: 46px;
+  border: solid currentColor;
+  border-width: 1px 0 0 1px;
+  transform: scaleY(.57) rotate(45deg);
+}
+
+[data-scene="orbit"] .dream-glyph {
+  width: 86px;
+  height: 44px;
+  background: radial-gradient(circle, currentColor 3px, transparent 3.5px);
+}
+
+[data-scene="orbit"] .dream-glyph::before,
+[data-scene="orbit"] .dream-glyph::after {
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(40deg);
+}
+
+[data-scene="orbit"] .dream-glyph::after { transform: rotate(-40deg); }
+
+[data-scene="radar"] .dream-glyph {
+  width: 89px;
+  height: 89px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 68% 26%, currentColor 2px, transparent 3px),
+    radial-gradient(circle at 28% 67%, currentColor 1.5px, transparent 2.5px),
+    repeating-radial-gradient(circle, transparent 0 12px, #f9cd845e 13px, transparent 14px),
+    conic-gradient(from 4deg, transparent, #f9cd8457 64deg, transparent 65deg);
+}
+
+[data-scene="radar"] .dream-glyph::before,
+[data-scene="radar"] .dream-glyph::after {
+  inset: 50% 0 auto;
+  height: 1px;
+  background: #f9cd845e;
+}
+
+[data-scene="radar"] .dream-glyph::after { transform: rotate(90deg); }
+
+@keyframes dream-reveal {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dream-choice { transition: none; }
+  .dream-panel { animation: none; }
 }
 
 footer {
@@ -585,55 +723,25 @@ footer p {
     text-align: left;
   }
 
-  .dream-timeline {
-    padding-bottom: 29px;
+  .dream-timeline { padding-bottom: 21px; }
+
+  .dream-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .dream-milestones { margin-top: 18px; }
+
+  .dream-panel {
+    grid-template-columns: minmax(0, 1fr) 78px;
+    min-height: 125px;
+    padding: 12px 9px 12px 14px;
   }
 
-  .dream-timeline::before {
-    width: 124px;
-    opacity: 0.74;
+  .dream-art {
+    width: 122px;
+    height: 98px;
+    margin-inline: -22px;
+    transform: scale(.63);
   }
 
-  .dream-milestones {
-    display: flex;
-    flex-direction: column;
-    gap: 19px;
-    margin-top: 24px;
-  }
-
-  .dream-milestones::before {
-    display: none;
-  }
-
-  .dream-milestones li {
-    display: block;
-    padding-left: 24px;
-  }
-
-  .dream-milestones li::before {
-    position: absolute;
-    top: 5px;
-    left: 0;
-  }
-
-  .dream-milestones li:not(:last-child)::after {
-    position: absolute;
-    top: 9px;
-    bottom: -24px;
-    left: 4px;
-    width: 1px;
-    background: #8bb7d980;
-    content: "";
-  }
-
-  .dream-period,
-  .dream-text {
-    display: block;
-  }
-
-  .dream-text {
-    padding-top: 3px;
-  }
 }
 
 @media print {
@@ -648,11 +756,21 @@ footer p {
 
   .dream-timeline {
     --dream-ink: #fff;
-    --dream-paper: #0c1c30;
+    --dream-paper: #102439;
     --dream-muted: #365473;
-    --dream-current: #725411;
     break-inside: avoid;
     background: none;
     box-shadow: none;
+  }
+
+  .dream-origin time { color: var(--dream-muted); }
+
+  .dream-choice,
+  .dream-panel { background: none; }
+
+  .dream-milestones input:checked + .dream-choice {
+    border-color: #365473;
+    color: #102439;
+    background: none;
   }
 }
