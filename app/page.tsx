@@ -136,18 +136,25 @@ const publications = [
 
 const experience = [
   {
+    role: "Research Scientist Intern",
+    organization: "Zelos Tech",
+    date: "Oct. 2026 — Present",
+    detail:
+      "Developed geometry-conditioned video generation for WorldLifter, turning simulated robot interactions into photorealistic, action-controllable videos from a single image for robot policy learning.",
+  },
+  {
     role: "Research Scientist",
     organization: "BoostDraft",
-    date: "Sept. 2024 — Present",
+    date: "Sept. 2024 — Oct. 2026",
     detail:
-      "LLM-powered multi-agent orchestration, legal document alignment, clustering, and term retrieval.",
+      "Built an LLM-powered multi-agent system for extracting structured data from legal clauses and answering natural-language queries with SQL. Developed document alignment, clustering, and term retrieval pipelines.",
   },
   {
     role: "Research Scientist Engineer",
     organization: "Intuit",
     date: "May 2024 — Aug. 2024",
     detail:
-      "Training and deployment of LLMs and vision-language models for structured financial documents.",
+      "Trained, fine-tuned, and deployed language and vision-language models to extract structured data from financial documents.",
   },
   {
     role: "Research Assistant",
@@ -261,7 +268,7 @@ export default function Home() {
         </section>
 
         <footer>
-          <p>Last updated November 2026 · © Songhe Wang</p>
+          <p>Last updated December 2026 · © Songhe Wang</p>
         </footer>
       </main>
     </div>
