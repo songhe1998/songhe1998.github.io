@@ -13,7 +13,7 @@ test("exports the complete academic homepage", async () => {
   assert.match(html, /When 3D Gaussian Splatting Recovers Real Surfaces/);
   assert.match(html, /Equal contribution/);
   assert.match(html, /Songhe Wang<sup>\*<\/sup><\/strong>, <\/span><span>Xi Li<sup>\*<\/sup>/);
-  assert.match(html, /June 2026/);
+  assert.doesNotMatch(html, /<h2>News<\/h2>/);
   assert.match(html, /Research Scientist/);
   assert.match(html, /3D vision/);
   assert.match(html, /video generation/);

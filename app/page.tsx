@@ -6,29 +6,6 @@ export const metadata: Metadata = {
     "Academic homepage of Songhe Wang, a Computer Science Ph.D. candidate at Penn State University.",
 };
 
-const news = [
-  {
-    date: "June 2026",
-    text: "Our paper “When 3D Gaussian Splatting Recovers Real Surfaces” was accepted to ECCV 2026.",
-  },
-  {
-    date: "May 2024",
-    text: "Joined Intuit as a Research Scientist Engineer intern to train and deploy LLMs and VLMs.",
-  },
-  {
-    date: "Mar. 2024",
-    text: "Our work on temporal-distributed backdoor attacks for video action recognition was published at AAAI 2024.",
-  },
-  {
-    date: "Dec. 2023",
-    text: "Our work on backdoor threats from compromised foundation models appeared at FL@FM, NeurIPS 2023.",
-  },
-  {
-    date: "Aug. 2021",
-    text: "Started my Ph.D. in Computer Science at Penn State University.",
-  },
-];
-
 const publications = [
   {
     venue: "CVPR submission",
@@ -233,17 +210,6 @@ export default function Home() {
           <p>
             Previously, I worked on semantic retrieval and image captioning.
           </p>
-        </section>
-
-        <section>
-          <h2>News</h2>
-          <ul className="news-list">
-            {news.map((item) => (
-              <li key={item.date}>
-                <strong>[{item.date}]</strong> {item.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section>
