@@ -20,7 +20,7 @@ const publications = [
     imagePosition: "center",
     imageFit: "contain" as const,
     links: [
-      { label: "Paper", href: "/WorldLifter.pdf" },
+      { label: "arXiv", href: "https://arxiv.org/abs/2612.00969" },
     ],
   },
   {
